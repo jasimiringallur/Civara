@@ -1,6 +1,5 @@
-// Set this to the clinic's WhatsApp number in international format, digits only.
-const WHATSAPP_PHONE = "COUNTRYCODEPHONENUMBER";
-const DEFAULT_WHATSAPP_MESSAGE = "Hello CIVARA, I would like to book a consultation";
+const WHATSAPP_PHONE = "918921849979";
+const DEFAULT_WHATSAPP_MESSAGE = "Hello CIVARA, I would like to book a consultation. Could you please share the available appointment times?";
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".primary-navigation");
@@ -68,8 +67,22 @@ contactForm.addEventListener("submit", (event) => {
     return;
   }
 
-  formStatus.textContent = "Your details have not been sent. This form needs a secure form service; please use WhatsApp to enquire.";
-  formStatus.classList.add("is-error");
+  if (!isWhatsAppConfigured()) {
+    formStatus.textContent = "WhatsApp booking is temporarily unavailable. Please try again later.";
+    formStatus.classList.add("is-error");
+    return;
+  }
+
+  const formData = new FormData(contactForm);
+  const message = [
+    "Hello CIVARA, I would like to book a consultation. Could you please share the available appointment times?",
+    `Name: ${formData.get("fullName")}`,
+    `Phone: ${formData.get("phone")}`,
+    `Preferred consultation: ${formData.get("consultation")}`,
+    formData.get("message") ? `Message: ${formData.get("message")}` : "",
+  ].filter(Boolean).join("\n");
+
+  window.location.assign(whatsappUrl(message));
 });
 
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());

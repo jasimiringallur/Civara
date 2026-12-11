@@ -4,9 +4,7 @@ A responsive, static website for CIVARA, built with HTML, CSS, and vanilla JavaS
 
 ## Configure WhatsApp
 
-Open `js/script.js` and replace `COUNTRYCODEPHONENUMBER` in `WHATSAPP_PHONE` with the clinic's international phone number using digits only (country code included, with no `+`, spaces, or punctuation). For example, use the country code followed by the number. All booking and service enquiry links then open WhatsApp with a prefilled message.
-
-The number was not supplied, so WhatsApp links show an on-page setup notice until it is configured.
+The clinic's WhatsApp number is configured in `js/script.js` as `WHATSAPP_PHONE`, using international format and digits only. Update it there if the number changes. Booking and service enquiry links open WhatsApp with a prefilled message. Submitting the contact form opens a booking draft containing the visitor's details; the visitor reviews and sends it in WhatsApp. The site does not store or send form details.
 
 ## Brand images and clinic posters
 
@@ -16,6 +14,4 @@ The Posters section features CIVARA's first social media post at `assets/images/
 
 ## Contact form
 
-The contact form validates the visitor's entries in the browser, but intentionally does not claim to send or save them. It is not connected to a backend. To receive enquiries, connect it to a secure form provider or a server endpoint, add appropriate consent and privacy information, and update the status handling in `js/script.js`. Do not collect or transmit sensitive personal information without suitable safeguards.
-
-The contact location and phone details are placeholders because no clinic contact details were provided.
+The contact form validates entries in the browser and opens a prefilled WhatsApp message. It does not submit to a backend or store details. Visitors should avoid including sensitive health information.
